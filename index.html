@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STYLE HUB | Luxury Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="nav" id="nav">
+  <a href="#home" class="logo">STYLE<span>HUB</span></a>
+  <button class="icon-btn burger" id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+  <nav class="links" id="links">
+    <a href="#home">Home</a>
+    <a href="#shop" data-cat="Men">Men</a>
+    <a href="#shop" data-cat="Women">Women</a>
+    <a href="#shop" data-cat="Kids">Kids</a>
+    <a href="#shop" data-cat="New">New Arrivals</a>
+    <a href="#collections">Collections</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="actions">
+    <button class="icon-btn" id="searchBtn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <button class="icon-btn" id="wishBtn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><b class="badge" id="wishCount">0</b></button>
+    <button class="icon-btn" id="cartBtn" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><b class="badge" id="cartCount">0</b></button>
+    <button class="btn btn-gold sm" id="authBtn">Login / Signup</button>
+  </div>
+  <div class="searchbar" id="searchbar"><input id="searchInput" type="search" placeholder="Search dresses, kurtas, jackets…"></div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Discover Your Perfect Style</h1>
+    <p>Fashion That Defines You</p>
+    <a href="#shop" class="btn btn-gold">Shop Now</a>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="section" id="collections">
+  <h2 class="title">Featured Collections</h2>
+  <div class="grid-collections" id="collectionGrid"></div>
+</section>
+
+<!-- OFFER -->
+<section class="offer">
+  <div>
+    <h2>Winter Edit: Up to 40% off</h2>
+    <p>Use code <strong>STYLE40</strong> at checkout. Offer ends Dec 31.</p>
+  </div>
+  <a href="#shop" class="btn btn-dark" data-cat="Sale">Shop the sale</a>
+</section>
+
+<!-- SHOP -->
+<section class="section beige" id="shop">
+  <h2 class="title">Trending Products</h2>
+  <div class="filters">
+    <div class="chips" id="chips"></div>
+    <label class="price-filter">Max price: <b id="priceVal">₹6000</b>
+      <input type="range" id="priceRange" min="500" max="6000" step="100" value="6000">
+    </label>
+  </div>
+  <div class="grid-products" id="productGrid"></div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <h2 class="title">What Our Customers Say</h2>
+  <div class="grid-reviews">
+    <blockquote><div class="stars">★★★★★</div><p>The silk saree drapes beautifully and the gold border is even better in person. Delivered in three days.</p><cite>Meera R., Chennai</cite></blockquote>
+    <blockquote><div class="stars">★★★★★</div><p>Perfect fit on the blazer. Stitching is clean and the fabric feels far more expensive than the price.</p><cite>Arjun K., Bengaluru</cite></blockquote>
+    <blockquote><div class="stars">★★★★☆</div><p>My daughter wore the party frock to a wedding and got compliments all night. Easy returns too.</p><cite>Priya S., Coimbatore</cite></blockquote>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>Get 10% off your first order</h2>
+  <p>Join the list for new arrivals and private sales.</p>
+  <form id="newsForm"><input type="email" id="newsEmail" placeholder="Your email address" required><button class="btn btn-gold">Subscribe</button></form>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <h2 class="title">Contact Us</h2>
+  <form class="contact" id="contactForm">
+    <input id="cName" placeholder="Your name" required>
+    <input id="cEmail" type="email" placeholder="Email address" required>
+    <textarea id="cMsg" rows="4" placeholder="How can we help?" required></textarea>
+    <button class="btn btn-dark">Send message</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div><a href="#home" class="logo">STYLE<span>HUB</span></a><p>Luxury fashion for every occasion.</p></div>
+  <div class="social">
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+  </div>
+  <small>© 2026 STYLE HUB. All rights reserved.</small>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="icon-btn" id="closeCart" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot"><div class="total"><span>Total</span><strong id="cartTotal">₹0</strong></div><button class="btn btn-dark full" id="checkout">Checkout</button></div>
+</aside>
+
+<!-- AUTH MODAL -->
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <button class="icon-btn close" id="closeAuth" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="tabs"><button class="tab active" data-tab="login">Login</button><button class="tab" data-tab="signup">Sign up</button></div>
+    <form id="loginForm"><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button class="btn btn-dark full">Log in</button></form>
+    <form id="signupForm" hidden><input id="suName" placeholder="Full name" required><input type="email" placeholder="Email" required><input type="password" placeholder="Password (min 6 characters)" minlength="6" required><button class="btn btn-dark full">Create account</button></form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
